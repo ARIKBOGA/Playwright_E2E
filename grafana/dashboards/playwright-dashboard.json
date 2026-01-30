@@ -1,0 +1,20 @@
+{
+  "annotations": { "list": [] },
+  "description": "Example dashboard for Playwright test metrics",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Last Test Run Status",
+      "id": 1,
+      "targets": [
+        {
+          "expr": "test_run_status",
+          "format": "time_series"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 22,
+  "title": "Playwright Tests",
+  "version": 1
+}

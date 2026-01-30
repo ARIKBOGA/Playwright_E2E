@@ -1,0 +1,42 @@
+{
+  "name": "playwright-e2e-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript end-to-end test framework with API, DB (MySQL) and Kafka support",
+  "scripts": {
+    "clean": "rm -rf node_modules .playwright test-results reports",
+    "install:deps": "npm ci",
+    "build": "tsc -p tsconfig.json",
+    "test": "playwright test",
+    "test:ui": "playwright test src/tests/ui --project=chromium",
+    "test:api": "playwright test src/tests/api",
+    "test:db": "playwright test src/tests/db",
+    "test:kafka": "playwright test src/tests/kafka",
+    "format": "prettier --write \"**/*.{ts,js,json,md}\"",
+    "lint": "eslint . --ext .ts",
+    "docker:up": "./scripts/up.sh",
+    "docker:down": "./scripts/down.sh",
+    "docker:wait": "./scripts/wait-for.sh",
+    "ci:test": "playwright test --reporter=\"html,playwright-junit\" --workers=4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.1",
+    "@types/node": "^25.1.0",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "prettier": "^3.8.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "axios": "^1.13.4",
+    "axios-retry": "^4.5.0",
+    "dotenv": "^17.2.3",
+    "kafkajs": "^2.2.4",
+    "mysql2": "^3.16.2",
+    "prom-client": "^15.1.3",
+    "prom-pushgateway": "^0.10.3",
+    "winston": "^3.19.0"
+  }
+}

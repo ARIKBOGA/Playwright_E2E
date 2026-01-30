@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: 'Playwright Tests'
+    orgId: 1
+    folder: ''
+    type: file
+    disableDelete: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
